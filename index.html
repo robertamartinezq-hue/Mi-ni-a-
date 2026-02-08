@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000; /* Fondo negro */
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+        .page { display: none; max-width: 90%; animation: fadeIn 0.8s; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        h2 { font-size: 1.1em; line-height: 1.6; font-weight: normal; }
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            background: #ff4d6d;
+            color: white;
+            margin-top: 20px;
+        }
+        .heart-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            animation: spin 18s linear infinite;
+        }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .heart-container img {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        .h1{top:0;left:110px;} .h2{top:30px;left:40px;} .h3{top:30px;left:180px;}
+        .h4{top:90px;left:10px;} .h5{top:90px;left:220px;} .h6{top:150px;left:40px;}
+        .h7{top:150px;left:180px;} .h8{top:210px;left:110px;}
+        .buttons { position: relative; height: 120px; margin-top: 20px; }
+        #no { background: #444; position: absolute; }
+    </style>
+</head>
+<body>
+
+    <div class="page active" id="page1">
+        <h2>
+            Sé que ya no se siente mucho como si fuéramos pareja sino más bien conviviendo juntos,  
+            pero para mí nunca vas a dejar de ser mi niña.  
+            <br><br>
+            No pienso dejar que lo nuestro se apague ni dejar de lado los detalles,  
+            porque quiero que todos los días te sigas enamorando de mí  
+            y me elijas solo a mí.
+            <br><br>
+            A pesar de los problemas y mis cagadas,  
+            para mí siempre has sido y serás lo más importante de mi vida.
+            <br><br>
+            Te amo mucho, mucho, mi princesa hermosa 🥺❤️
+        </h2>
+        <button onclick="nextPage()">Continuar 💌</button>
+    </div>
+
+    <div class="page" id="page2">
+        <div class="heart-container">
+            <img src="Foto1.jpg" class="h1">
+            <img src="Foto2.jpg" class="h2">
+            <img src="Foto4.jpg" class="h4">
+            <img src="Foto5.jpg" class="h5">
+            <img src="Foto6.jpg" class="h6">
+            <img src="Foto7.jpg" class="h7">
+            <img src="Foto8.jpg" class="h8">
+        </div>
+        <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+        <div class="buttons">
+            <button id="si" onclick="aceptar()">Sí 💘</button>
+            <button id="no" onmouseover="huir()" onclick="huir()" ontouchstart="huir()">No 😅</button>
+        </div>
+    </div>
+
+    <audio id="musica" src="Es Por Ti.mp3"></audio>
+
+    <script>
+        const musica = document.getElementById("musica");
+        function nextPage(){
+            musica.play().then(() => { musica.pause(); }).catch(e => console.log("Audio listo"));
+            document.getElementById("page1").classList.remove("active");
+            document.getElementById("page2").classList.add("active");
+        }
+        function huir(){
+            const b = document.getElementById("no");
+            b.style.position = "fixed";
+            b.style.left = Math.random() * (window.innerWidth - 100) + "px";
+            b.style.top = Math.random() * (window.innerHeight - 50) + "px";
+        }
+        function aceptar(){
+            musica.play();
+            alert("Sabía que dirías que sí ❤️\nTe amo con toda mi alma porque mi corazón se queda corto.");
+        }
+    </script>
+</body>
+</html>
